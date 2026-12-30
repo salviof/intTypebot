@@ -4,7 +4,7 @@ import br.org.coletivoJava.integracoes.restTypebot.api.FabApiRestIntTypebotResul
 import br.org.coletivoJava.integracoes.restTypebot.api.InfoIntegracaoRestTypebotResultados;
 import com.super_bits.modulosSB.SBCore.integracao.libRestClient.api.FabTipoAgenteClienteApi;
 import com.super_bits.modulosSB.SBCore.integracao.libRestClient.implementacao.AcaoApiIntegracaoComOauthAbstrato;
-import com.super_bits.modulosSB.SBCore.modulos.objetos.registro.Interfaces.basico.ComoUsuario;
+import com.super_bits.modulosSB.SBCore.modulos.objetos.entidade.basico.ComoUsuario;
 
 @InfoIntegracaoRestTypebotResultados(tipo = FabApiRestIntTypebotResultados.LISTAR_7_DIAS)
 public class IntegracaoRestTypebotListar7Dias
@@ -28,4 +28,8 @@ public class IntegracaoRestTypebotListar7Dias
 //
 //
 //    }
+    @Override
+    public String gerarCorpoRequisicao() {
+        return super.gerarCorpoRequisicao(); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
+    }
 }

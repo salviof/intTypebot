@@ -4,7 +4,7 @@ import br.org.coletivoJava.integracoes.restTypebot.api.InfoIntegracaoRestTypebot
 import br.org.coletivoJava.integracoes.restTypebot.api.FabApiRestTypebotBots;
 import com.super_bits.modulosSB.SBCore.integracao.libRestClient.implementacao.AcaoApiIntegracaoAbstrato;
 import com.super_bits.modulosSB.SBCore.integracao.libRestClient.api.FabTipoAgenteClienteApi;
-import com.super_bits.modulosSB.SBCore.modulos.objetos.registro.Interfaces.basico.ComoUsuario;
+import com.super_bits.modulosSB.SBCore.modulos.objetos.entidade.basico.ComoUsuario;
 
 @InfoIntegracaoRestTypebotBots(tipo = FabApiRestTypebotBots.LISTAR_TODOS_TYPEBOTS)
 public class IntegracaoRestTypebotListarTodosTypebots
