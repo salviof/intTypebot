@@ -17,4 +17,13 @@ public class IntegracaoRestTypebotPublicarTypebot
 		super(FabApiRestTypebotBots.PUBLICAR_TYPEBOT, pTipoAgente, pUsuario,
 				pParametro);
 	}
+
+	/**
+	 * Parâmetro: 0 = typebotId (vai na URL). O publish não tem corpo, mas o
+	 * padrão do POST exige que a classe o defina.
+	 */
+	@Override
+	public String gerarCorpoRequisicao() {
+		return "";
+	}
 }
