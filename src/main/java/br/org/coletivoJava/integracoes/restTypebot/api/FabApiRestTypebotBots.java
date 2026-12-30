@@ -28,6 +28,22 @@ public enum FabApiRestTypebotBots implements ComoFabricaIntegracaoRest {
             adicionarAutenticacaoBearer = true,
             urlDocumentacao = "https://docs.typebot.io/api-reference/typebot/get"
     )
-    OBTER_TYPEBOT_BY_ID
+    OBTER_TYPEBOT_BY_ID,
+    @InfoConsumoRestService(getPachServico = "/api/v1/typebots/{0}", tipoInformacaoRecebida = FabTipoArquivoImportacao.JSON,
+            tipoConexao = FabTipoConexaoRest.PATCH,
+            tipoInformacaoEnviada = FabTipoArquivoImportacao.JSON,
+            parametrosGet = {"typebotId"},
+            parametrosPost = {"typebot"},
+            adicionarAutenticacaoBearer = true,
+            urlDocumentacao = "https://docs.typebot.io/api-reference/typebot/update"
+    )
+    ATUALIZAR_TYPEBOT,
+    @InfoConsumoRestService(getPachServico = "/api/v1/typebots/{0}/publish", tipoInformacaoRecebida = FabTipoArquivoImportacao.JSON,
+            tipoConexao = FabTipoConexaoRest.POST,
+            parametrosGet = {"typebotId"},
+            adicionarAutenticacaoBearer = true,
+            urlDocumentacao = "https://docs.typebot.io/api-reference/typebot/publish"
+    )
+    PUBLICAR_TYPEBOT
 
 }
