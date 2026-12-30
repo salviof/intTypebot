@@ -10,6 +10,8 @@ import jakarta.json.JsonArrayBuilder;
 import jakarta.json.JsonObject;
 import jakarta.json.JsonValue;
 import java.security.SecureRandom;
+import java.util.Collections;
+import java.util.Map;
 import java.util.Objects;
 
 /**
@@ -82,11 +84,22 @@ public class UtilIntegracaoTypebot {
      * ou se não há onde colocar
      */
     public static JsonObject adicionarWebhookNosFinais(JsonObject pTypebot, String pUrlWebhook) {
+        return adicionarWebhookNosFinais(pTypebot, pUrlWebhook, Collections.<String, String>emptyMap());
+    }
+
+    /**
+     * Igual a {@link #adicionarWebhookNosFinais(JsonObject, String)}, com os
+     * headers enviados em cada webhook, como o CODIGO_ACESSO que o /leadAdd do
+     * CRM exige em produção. Os valores ficam gravados no fluxo do Typebot,
+     * visíveis para quem edita o fluxo.
+     */
+    public static JsonObject adicionarWebhookNosFinais(JsonObject pTypebot, String pUrlWebhook, Map<String, String> pHeaders) {
+        Map<String, String> headers = pHeaders == null ? Collections.<String, String>emptyMap() : pHeaders;
         if (pTypebot == null || pUrlWebhook == null || pUrlWebhook.trim().isEmpty()) {
             return null;
         }
         if (pTypebot.containsKey("typebot") && pTypebot.get("typebot").getValueType() == JsonValue.ValueType.OBJECT) {
-            JsonObject typebotAlterado = adicionarWebhookNosFinais(pTypebot.getJsonObject("typebot"), pUrlWebhook);
+            JsonObject typebotAlterado = adicionarWebhookNosFinais(pTypebot.getJsonObject("typebot"), pUrlWebhook, headers);
             return typebotAlterado == null ? null
                     : Json.createObjectBuilder(pTypebot).add("typebot", typebotAlterado).build();
         }
@@ -111,13 +124,13 @@ public class UtilIntegracaoTypebot {
             boolean grupoAlterado = false;
             for (JsonObject bloco : blocos.getValuesAs(JsonObject.class)) {
                 if (isRedirectMesmaAba(bloco)) {
-                    novosBlocos.add(gerarBlocoWebhook(url));
+                    novosBlocos.add(gerarBlocoWebhook(url, headers));
                     grupoAlterado = true;
                 }
                 novosBlocos.add(bloco);
             }
             if (isTerminaFluxo(blocos.getJsonObject(blocos.size() - 1))) {
-                novosBlocos.add(gerarBlocoWebhook(url));
+                novosBlocos.add(gerarBlocoWebhook(url, headers));
                 grupoAlterado = true;
             }
             if (grupoAlterado) {
@@ -195,14 +208,22 @@ public class UtilIntegracaoTypebot {
                 ? pPai.getJsonObject(pChave) : null;
     }
 
-    private static JsonObject gerarBlocoWebhook(String pUrl) {
+    private static JsonObject gerarBlocoWebhook(String pUrl, Map<String, String> pHeaders) {
+        JsonArrayBuilder headers = Json.createArrayBuilder();
+        for (Map.Entry<String, String> header : pHeaders.entrySet()) {
+            headers.add(Json.createObjectBuilder()
+                    .add("id", gerarId())
+                    .add("key", header.getKey())
+                    .add("value", header.getValue() == null ? "" : header.getValue()));
+        }
         return Json.createObjectBuilder()
                 .add("id", gerarId())
                 .add("type", TIPO_BLOCO_WEBHOOK)
                 .add("options", Json.createObjectBuilder()
                         .add("webhook", Json.createObjectBuilder()
                                 .add("url", pUrl)
-                                .add("method", "POST"))
+                                .add("method", "POST")
+                                .add("headers", headers))
                         .add("isCustomBody", false))
                 .build();
     }
